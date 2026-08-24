@@ -1,10 +1,18 @@
 const express = require('express');
+const dotenv = require("dotenv");
+
+const connectDB = require("./config/db");
+const Url = require('./models/Url');
+
+dotenv.config();
+
+connectDB();
 const generateCode = require('./utils/generateCode');
 const app = express();
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-const urlDatabase = {};
+// const urlDatabase = {};
 
 
 
@@ -17,33 +25,40 @@ app.get("/",(req,res)=>{
     res.send("Welcome to LinkForge!");
 });
 
-app.post("/api/shorten",(req,res)=>{
+app.post("/api/shorten",async (req,res)=>{
     
     const { url } = req.body;
 
     const shortCode = generateCode();
     
-    urlDatabase[shortCode] = url;
+    const newUrl = await Url.create({
+        originalUrl:url,
+        shortCode:shortCode
+    });
 
 
     res.json({
-        originalUrl : url,
-        shortCode: shortCode,
-        shortUrl: `http://localhost:${PORT}/${shortCode}`
+        originalUrl : newUrl.originalUrl,
+        shortCode: newUrl.shortCode,
+        shortUrl: `http://localhost:${PORT}/${newUrl.shortCode}`
     });
 });
 
-app.get("/:shortCode",(req,res)=>{
+app.get("/:shortCode",async (req,res)=>{
     const {shortCode} = req.params;
-    const originalUrl = urlDatabase[shortCode];
+    const url = await Url.findOne({ shortCode });
 
-    if(!originalUrl){
+
+    if(!url){
         return res.status(404).send("Short URL not found");
     }
 
-    res.redirect(originalUrl);
-});
+    url.clicks +=1;
 
+    await url.save();
+
+    res.redirect(url.originalUrl);
+});
 
 
 
