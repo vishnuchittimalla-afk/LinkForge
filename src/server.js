@@ -6,6 +6,11 @@ const Url = require('./models/Url');
 
 dotenv.config();
 
+const isValidUrl = require("./utils/validateUrl");
+
+
+
+
 connectDB();
 const generateCode = require('./utils/generateCode');
 const app = express();
@@ -28,6 +33,18 @@ app.get("/",(req,res)=>{
 app.post("/api/shorten",async (req,res)=>{
     
     const { url } = req.body;
+    
+    if(!url){
+        return res.status(400).json({
+            error: "URL is required"
+        });
+    }
+
+    if(!isValidUrl(url)){
+        return res.status(400).json({
+            error: "Please provide a valid HTTP or HTTPS URL"
+        });
+    }
 
     const shortCode = generateCode();
     
@@ -37,11 +54,12 @@ app.post("/api/shorten",async (req,res)=>{
     });
 
 
-    res.json({
+    res.status(201).json({
         originalUrl : newUrl.originalUrl,
         shortCode: newUrl.shortCode,
         shortUrl: `http://localhost:${PORT}/${newUrl.shortCode}`
     });
+
 });
 
 app.get("/:shortCode",async (req,res)=>{
