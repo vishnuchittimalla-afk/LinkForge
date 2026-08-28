@@ -35,7 +35,7 @@ const shortenUrl = async (req,res) =>{
     res.status(201).json({
         originalUrl : newUrl.originalUrl,
         shortCode: newUrl.shortCode,
-        shortUrl: `http://localhost:${PORT}/${newUrl.shortCode}`
+        shortUrl: `${process.env.BASE_URL}/${newUrl.shortCode}`
     });
 
 }
@@ -57,8 +57,30 @@ const redirectUrl = async (req,res) =>{
     res.redirect(url.originalUrl);
 };
 
+const getUrlStats = async(req,res)=>{
+    const { shortCode } = req.params;
+    const url = await Url.findOne({shortCode});
+    if(!url){
+        return res.status(404).json({
+            error:"Short UR not found"
+        });
+    }
+
+    res.json({
+        originalUrl:url.originalUrl,
+        shortCode:url.shortCode,
+        clicks:url.clicks,
+        createdAt:url.createdAt,
+        updatedAt:url.updatedAt
+    });
+};
+
+
+
+
 module.exports = {
     shortenUrl,
-    redirectUrl
+    redirectUrl,
+    getUrlStats
 };
 

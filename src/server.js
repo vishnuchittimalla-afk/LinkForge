@@ -3,9 +3,10 @@ const dotenv = require("dotenv");
 
 const connectDB = require("./config/db");
 
-const urlRoutes = require("./routes/urlRoutes");
-
 const errorHandler = require("./middleware/errorMiddleware");
+
+const urlRoutes = require("./routes/urlRoutes");
+const redirectRoutes = require("./routes/redirectRoutes");
 
 dotenv.config();
 
@@ -17,11 +18,11 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-app.get("/",(req,res)=>{
-    res.send("Welcome to LinkForge!");
-});
+app.use(express.static("public"));
 
 app.use("/api",urlRoutes);
+
+app.use("/",redirectRoutes);
 
 app.use(errorHandler);
 
