@@ -1,13 +1,19 @@
 {
   "name": "linkforge",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A URL shortening service built with Node.js, Express, and MongoDB",
+  "main": "src/server.js",
   "scripts": {
-    "start":"node src/server.js",
-    "dev":"node --watch src/server.js"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
   },
-  "keywords": [],
+
+  "keywords": [
+    "url-shortener",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
   "author": "Vishnu",
   "license": "ISC",
   "type": "commonjs",

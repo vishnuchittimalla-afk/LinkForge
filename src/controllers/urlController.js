@@ -2,7 +2,7 @@ const Url = require("../models/Url");
 const isValidUrl = require('../utils/validateUrl');
 const generateCode = require('../utils/generateCode');
 
-const PORT = process.env.PORT ||3000;
+// const PORT = process.env.PORT ||3000;
 
 const reservedCodes = [
     "api","admin","login","signup","about","stats"
@@ -103,7 +103,7 @@ const shortenUrl = async (req,res) =>{
     }
 }
 return res.status(201).json({
-        shortUrl:`http://localhost:${PORT}/${newUrl.shortCode}`,
+        shortUrl:`${process.env.BASE_URL}/${newUrl.shortCode}`,
         shortCode:newUrl.shortCode
     });
 }
