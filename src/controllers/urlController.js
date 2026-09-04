@@ -4,9 +4,53 @@ const generateCode = require('../utils/generateCode');
 
 const PORT = process.env.PORT ||3000;
 
+const reservedCodes = [
+    "api","admin","login","signup","about","stats"
+];
+
+
+
+
 const shortenUrl = async (req,res) =>{
-    const { url } = req.body;
-    
+
+    const { url , customCode ,expiresAt } = req.body;
+
+
+   if (
+    customCode &&
+    reservedCodes.includes(customCode.toLowerCase())
+    ) {
+    return res.status(400).json({
+        error: "That custom alias is reserved"
+    });
+    } 
+
+
+    if (customCode) {
+    const isValidCustomCode = /^[a-zA-Z0-9_-]+$/.test(customCode);
+    if (!isValidCustomCode) {
+        return res.status(400).json({
+            error: "Custom alias can only contain letters, numbers, hyphens, and underscores"
+        });
+    }
+    }
+
+    let expirationDate = null;
+
+    if(expiresAt){
+        expirationDate = new Date(expiresAt);
+        if(Number.isNaN(expirationDate.getTime())){
+            return res.status(400).json({
+                error:"Invalid expiration date"
+            });
+        }
+        if(expirationDate<=new Date()){
+            return res.status(400).json({
+                error:"Expiration date must be in the future"
+            });
+        }
+    }
+
     if(!url){
         return res.status(400).json({
             error: "URL is required"
@@ -19,25 +63,49 @@ const shortenUrl = async (req,res) =>{
         });
     }
 
-    let shortCode;
+   let newUrl;
 
-    do{
-        shortCode = generateCode();
-    }while(await Url.exists({ shortCode }));
-
-    
-    const newUrl = await Url.create({
-        originalUrl:url,
-        shortCode:shortCode
+    if (customCode) {
+    try {
+        newUrl = await Url.create({
+            originalUrl: url,
+            shortCode: customCode,
+            expiresAt:expirationDate
+        });
+    } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({
+                error: "That custom alias is already in use"
+            });
+        }
+        throw error;
+    }
+} else {
+    for (let attempt = 0; attempt < 5; attempt++) {
+        const shortCode = generateCode();
+        try {
+            newUrl = await Url.create({
+                originalUrl: url,
+                shortCode: shortCode,
+                expiresAt:expirationDate
+            });
+            break;
+        } catch (error) {
+            if (error.code !== 11000) {
+                throw error;
+            }
+        }
+    }
+    if (!newUrl) {
+        return res.status(500).json({
+            error: "Could not generate a unique short URL"
+        });
+    }
+}
+return res.status(201).json({
+        shortUrl:`http://localhost:${PORT}/${newUrl.shortCode}`,
+        shortCode:newUrl.shortCode
     });
-
-
-    res.status(201).json({
-        originalUrl : newUrl.originalUrl,
-        shortCode: newUrl.shortCode,
-        shortUrl: `${process.env.BASE_URL}/${newUrl.shortCode}`
-    });
-
 }
 
 const redirectUrl = async (req,res) =>{
@@ -50,7 +118,14 @@ const redirectUrl = async (req,res) =>{
         });
     }
 
+    if(url.expiresAt && url.expiresAt<=new Date()){
+        return res.status(410).json({
+            error:"This short URL has expired"
+        });
+    }
+
     url.clicks +=1;
+    url.lastClickedAt = new Date();
 
     await url.save();
 
@@ -62,7 +137,7 @@ const getUrlStats = async(req,res)=>{
     const url = await Url.findOne({shortCode});
     if(!url){
         return res.status(404).json({
-            error:"Short UR not found"
+            error:"Short URL not found"
         });
     }
 
@@ -71,7 +146,8 @@ const getUrlStats = async(req,res)=>{
         shortCode:url.shortCode,
         clicks:url.clicks,
         createdAt:url.createdAt,
-        updatedAt:url.updatedAt
+        lastClickedAt:url.lastClickedAt,
+        expiresAt:url.expiresAt
     });
 };
 

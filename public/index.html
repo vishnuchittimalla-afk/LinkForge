@@ -15,10 +15,20 @@
                 Shorten your URLs instantly
             </p>
             <form id="shortenForm">
+
                 <input type="url"
                 id="urlInput"
                 placeholder="Enter your long URL"
                 required>
+
+                <input type="text"
+                id = "customCode"
+                placeholder="Custom alias (optional)"
+                maxlength = "30">
+
+                <input type="datetime-local"
+                id="expiresAt">
+                
                 <button type="submit">
                 Shorten URL
                 </button>
@@ -26,11 +36,34 @@
 
             <div id="result" class="result hidden">
                 <p>Your shortened URL:</p>
-                <div class="short-url-conatiner">
+                <div class="short-url-container">
                     <a id="shortUrl" href="#" target="_blank"></a>
                     <button id="copyButton">
                         Copy
                     </button>
+                </div>
+                <div class="stats">
+                    <h2>Link Statistics</h2>
+                    <p>
+                        <strong>Clicks:</strong>
+                        <span id="clicks">0</span>
+                    </p>
+                    <p>
+                        <strong>Created:</strong>
+                        <span id="createdAt">-</span>
+                    </p>
+                    <p>
+                        <strong>Last clicked:</strong>
+                        <span id="lastClickedAt">Never</span>
+                    </p>
+                    <p>
+                        <strong>Expires:</strong>
+                        <span id="expiresAtDisplay">Never</span>
+                    </p>
+                    <button id="refreshStats">
+                    Refresh Stats
+                    </button>
+
                 </div>
             </div>
             

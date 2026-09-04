@@ -19,7 +19,6 @@ body{
     text-align:center;
 
     box-shadow:0 10px 30px rgba(0,0,0,0.08);
-
 }
 
 
@@ -54,47 +53,48 @@ button{
 }
 
 .result {
-
     margin-top: 30px;
-
 }
 
 .short-url-container {
-
     display: flex;
-
     gap: 10px;
-
     align-items: center;
-
 }
 
 .short-url-container a {
-
     flex: 1;
-
     padding: 12px;
-
     background: #f1f1f1;
-
     border-radius: 6px;
-
     overflow: hidden;
-
     text-overflow: ellipsis;
-
     white-space: nowrap;
-
 }
 
 .error {
-
     margin-top: 20px;
-
 }
 
 .hidden {
-
     display: none;
+}
 
+.stats {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    text-align: left;
+}
+
+.stats h2 {
+    margin-bottom: 15px;
+}
+
+.stats p {
+    margin: 8px 0;
+}
+
+#refreshStats {
+    margin-top: 10px;
 }
