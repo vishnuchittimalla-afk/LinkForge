@@ -70,7 +70,8 @@ const shortenUrl = async (req,res) =>{
         newUrl = await Url.create({
             originalUrl: url,
             shortCode: customCode,
-            expiresAt:expirationDate
+            expiresAt:expirationDate,
+            user:req.user.userId
         });
     } catch (error) {
         if (error.code === 11000) {
@@ -87,7 +88,8 @@ const shortenUrl = async (req,res) =>{
             newUrl = await Url.create({
                 originalUrl: url,
                 shortCode: shortCode,
-                expiresAt:expirationDate
+                expiresAt:expirationDate,
+                user:req.user.userId
             });
             break;
         } catch (error) {
@@ -134,7 +136,9 @@ const redirectUrl = async (req,res) =>{
 
 const getUrlStats = async(req,res)=>{
     const { shortCode } = req.params;
-    const url = await Url.findOne({shortCode});
+    const url = await Url.findOne({shortCode,
+        user:req.user.userId
+    });
     if(!url){
         return res.status(404).json({
             error:"Short URL not found"

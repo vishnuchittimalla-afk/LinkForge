@@ -7,6 +7,8 @@ const errorHandler = require("./middleware/errorMiddleware");
 
 const urlRoutes = require("./routes/urlRoutes");
 const redirectRoutes = require("./routes/redirectRoutes");
+const authRoutes = require("./routes/authRoutes");
+
 
 dotenv.config();
 
@@ -21,7 +23,7 @@ app.use(express.json());
 app.use(express.static("public"));
 
 app.use("/api",urlRoutes);
-
+app.use("/api/auth",authRoutes);
 app.use("/",redirectRoutes);
 
 app.use(errorHandler);

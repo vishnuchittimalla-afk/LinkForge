@@ -14,6 +14,60 @@
             <p class="subtitle">
                 Shorten your URLs instantly
             </p>
+
+            <section class="auth-section">
+                <div class="auth-buttons">
+                    <button type="button" id="showLogin">
+                        Login
+                    </button>
+                    <button type="button" id="showRegister">
+                        Register
+                    </button>
+                    <button type="button" id="logoutButton" class="hidden">
+                        Logout
+                    </button>
+                </div>
+                
+                <p id="authStatus">
+                    You are not logged in
+                </p>
+
+                <form id="loginForm" class="hidden">
+                    <input type="email"
+                    id="loginEmail"
+                    placeholder="Email"
+                    required>
+                    <input type="password"
+                    id="loginPassword"
+                    placeholder="Password"
+                    required>
+                    <button type="submit">
+                        Login
+                    </button>
+                </form>
+
+        <form id="registerForm" class="hidden">
+        <input
+            type="email"
+            id="registerEmail"
+            placeholder="Email"
+            required>
+        <input
+            type="password"
+            id="registerPassword"
+            placeholder="Password"
+            required>
+        <button type="submit">
+            Register
+        </button>
+        </form>
+
+
+
+
+            </section>
+
+
             <form id="shortenForm">
 
                 <input type="url"
