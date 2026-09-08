@@ -34,6 +34,10 @@ const loginPassword = document.getElementById("loginPassword");
 const registerEmail = document.getElementById("registerEmail");
 const registerPassword = document.getElementById("registerPassword");
 
+const myLinksSection = document.getElementById("myLinksSection");
+const loadMyLinksButton = document.getElementById("loadMyLinks");
+const myLinksList = document.getElementById("myLinksList");
+
 
 
 
@@ -47,19 +51,141 @@ function updateAuthUI(){
         showRegister.classList.add("hidden");
 
         logoutButton.classList.remove("hidden");
-
+        myLinksSection.classList.remove("hidden");
         authStatus.textContent = "You are logged in";
     }else{
         showLogin.classList.remove("hidden");
         showRegister.classList.remove("hidden");
 
         logoutButton.classList.add("hidden");
-
+        myLinksSection.classList.add("hidden");
         authStatus.textContent = "You are not logged in";
     }
 }
 
 updateAuthUI();
+
+
+async function loadMyLinks(){
+    if(!token){
+        return;
+    }
+    try{
+        const response = await fetch("/api/urls",{
+            headers:{
+                "Authorization":`Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            if(response.status === 401){
+                token = null;
+                localStorage.removeItem("token");
+                updateAuthUI();
+                throw new Error(
+                    "Your session has expired.Please login again."
+                );
+            }
+            throw new Error(data.error || "Could not load your links");
+        }
+
+        myLinksList.innerHTML="";
+
+        if(data.urls.length===0){
+            myLinksList.textContent = "You haven't created any links yet.";
+            return;
+        }
+
+        data.urls.forEach((url)=>{
+            const linkElement = document.createElement("div");
+            linkElement.className="my-link";
+            linkElement.innerHTML = `
+                <p>
+                    <strong>Original URL:</strong>
+                    ${url.originalUrl}
+                </p>
+                <p>
+                    <strong>Short URL:</strong>
+                    <a href="/${url.shortCode}" target="_blank">/${url.shortCode}</a>
+                </p>
+                <p>
+                    <strong>Clicks:</strong>
+                    ${url.clicks}
+                </p>
+                <p>
+                    <strong>Created:</strong>
+                    ${new Date(
+                        url.createdAt
+                    ).toLocaleString()}
+                </p>
+                <button type="button" class="delete-link"
+                data-short-code="${url.shortCode}">
+                Delete</button>
+            `;
+                myLinksList.appendChild(linkElement);
+        });
+    }catch(error){
+        errorMessage.textContent = error.message;
+        errorMessage.classList.remove("hidden");
+    }
+}
+
+myLinksList.addEventListener("click",async(event)=>{
+    if(!event.target.classList.contains("delete-link")){
+        return;
+    }
+    const shortCode = event.target.dataset.shortCode;
+
+    const confirmed = confirm("Are you sure you want to delete this link?");
+
+    if(!confirmed){
+        return;
+    }
+    try{
+        const response = await fetch(`/api/urls/${shortCode}`,{
+            method:"DELETE",
+            headers:{
+                "Authorization" : `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            if(response.status===401){
+                token = null;
+                localStorage.removeItem("token");
+                updateAuthUI();
+
+                throw new Error(
+                    "Your session has expired. Please login again."
+                );
+            }
+            throw new Error(
+                data.error || "Could not delete link"
+            );
+        }
+        await loadMyLinks();
+    }
+    catch(error){
+        errorMessage.textContent = error.message;
+        errorMessage.classList.remove("hidden");
+    }
+})
+
+loadMyLinksButton.addEventListener("click",async()=>{
+    await loadMyLinks();
+});
+
+
+
+
+
+
+
+
 
 
 showLogin.addEventListener("click", () => {
@@ -136,6 +262,7 @@ loginForm.addEventListener("submit",async(event)=>{
     loginForm.classList.add("hidden");
 
     updateAuthUI();
+    await loadMyLinks();
     authStatus.textContent="Login successful";
     }catch(error){
         errorMessage.textContent=error.message;

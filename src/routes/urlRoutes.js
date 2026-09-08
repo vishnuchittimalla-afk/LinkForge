@@ -1,6 +1,6 @@
 const express = require("express");
 
-const { shortenUrl,getUrlStats} = require("../controllers/urlController");
+const { shortenUrl,getUrlStats,getMyUrls,deleteUrl} = require("../controllers/urlController");
 
 const authenticate = require("../middleware/authMiddleware");
 
@@ -11,5 +11,9 @@ const router = express.Router();
 router.post("/shorten",authenticate,asyncHandler(shortenUrl));
 
 router.get("/urls/:shortCode/stats",authenticate,asyncHandler(getUrlStats));
+
+router.get("/urls",authenticate,asyncHandler(getMyUrls));
+
+router.delete("/urls/:shortCode",authenticate,asyncHandler(deleteUrl));
 
 module.exports = router;

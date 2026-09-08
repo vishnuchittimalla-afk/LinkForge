@@ -155,12 +155,40 @@ const getUrlStats = async(req,res)=>{
     });
 };
 
+const getMyUrls = async (req,res) =>{
+    const urls = await Url.find({
+        user:req.user.userId
+    }).sort({
+        createdAt:-1
+    });
+    res.json({
+        urls
+    });
+};
+
+const deleteUrl = async (req,res)=>{
+    const { shortCode } = req.params;
+    const deletedUrl = await Url.findOneAndDelete({
+        shortCode,
+        user:req.user.userId
+    });
+    if(!deletedUrl){
+        return res.status(400).json({
+            error:"Short URL not found"
+        });
+    }
+    res.json({
+        message:"Short URL deleted successfully"
+    });
+};
 
 
 
 module.exports = {
     shortenUrl,
     redirectUrl,
-    getUrlStats
+    getUrlStats,
+    getMyUrls,
+    deleteUrl
 };
 
