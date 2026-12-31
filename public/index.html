@@ -1,130 +1,296 @@
+
 <!DOCTYPE html>
 <html lang="en">
-    <head>
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="LinkForge lets you shorten, customize and track your URLs.">
 
     <title>LinkForge - URL Shortener</title>
     <link rel="stylesheet" href="style.css">
-    </head>
+</head>
 
-    <body>
-        <main class="container">
-            <h1>LinkForge</h1>
+<body>
+
+    <main class="container">
+
+        <!-- Header and authentication -->
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="23" height="23"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                    </svg>
+                </div>
+                <span>LinkForge</span>
+            </div>
+
+            <div class="auth-buttons">
+                <button type="button" id="showLogin"
+                    class="btn-secondary">
+                    Login
+                </button>
+
+                <button type="button" id="showRegister"
+                    class="btn-primary">
+                    Register
+                </button>
+
+                <button type="button" id="logoutButton"
+                    class="btn-secondary hidden">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <span class="eyebrow">SMART LINK MANAGEMENT</span>
+
+            <h1>Long links. <span>Short stories.</span></h1>
+
             <p class="subtitle">
-                Shorten your URLs instantly
+                Shorten, customize and track your URLs.
+            </p>
+        </section>
+
+        <!-- Authentication section -->
+        <section class="auth-section">
+
+            <p id="authStatus" class="auth-status"
+                aria-live="polite">
+                You are not logged in
             </p>
 
-            <section class="auth-section">
-                <div class="auth-buttons">
-                    <button type="button" id="showLogin">
-                        Login
-                    </button>
-                    <button type="button" id="showRegister">
-                        Register
-                    </button>
-                    <button type="button" id="logoutButton" class="hidden">
-                        Logout
-                    </button>
-                </div>
-                
-                <p id="authStatus">
-                    You are not logged in
-                </p>
+            <form id="loginForm" class="auth-form hidden">
 
-                <form id="loginForm" class="hidden">
+                <h2>Welcome back</h2>
+
+                <div class="form-group">
+                    <label for="loginEmail">Email address</label>
                     <input type="email"
-                    id="loginEmail"
-                    placeholder="Email"
-                    required>
+                        id="loginEmail"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
                     <input type="password"
-                    id="loginPassword"
-                    placeholder="Password"
-                    required>
-                    <button type="submit">
-                        Login
-                    </button>
-                </form>
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+                </div>
 
-        <form id="registerForm" class="hidden">
-        <input
-            type="email"
-            id="registerEmail"
-            placeholder="Email"
-            required>
-        <input
-            type="password"
-            id="registerPassword"
-            placeholder="Password"
-            required>
-        <button type="submit">
-            Register
-        </button>
-        </form>
-            </section>
-
-            <form id="shortenForm">
-                <input type="url"
-                id="urlInput"
-                placeholder="Enter your long URL"
-                required>
-
-                <input type="text"
-                id = "customCode"
-                placeholder="Custom alias (optional)"
-                maxlength = "30">
-
-                <input type="datetime-local"
-                id="expiresAt">
-                
-                <button type="submit">
-                Shorten URL
+                <button type="submit" class="btn-primary">
+                    Login
                 </button>
+
             </form>
 
-            <div id="result" class="result hidden">
-                <p>Your shortened URL:</p>
-                <div class="short-url-container">
-                    <a id="shortUrl" href="#" target="_blank"></a>
-                    <button id="copyButton">
-                        Copy
-                    </button>
-                </div>
-                <div class="stats">
-                    <h2>Link Statistics</h2>
-                    <p>
-                        <strong>Clicks:</strong>
-                        <span id="clicks">0</span>
-                    </p>
-                    <p>
-                        <strong>Created:</strong>
-                        <span id="createdAt">-</span>
-                    </p>
-                    <p>
-                        <strong>Last clicked:</strong>
-                        <span id="lastClickedAt">Never</span>
-                    </p>
-                    <p>
-                        <strong>Expires:</strong>
-                        <span id="expiresAtDisplay">Never</span>
-                    </p>
-                    <button id="refreshStats">
-                    Refresh Stats
-                    </button>
-                </div>
-            </div>
-            
-            <p id="errorMessage" class="error hidden"></p>
+            <form id="registerForm" class="auth-form hidden">
 
-            <section id="myLinksSection" class="my-links-section hidden">
-                <h2>My Links</h2>
-                <button type="button" id="loadMyLinks">
+                <h2>Create your account</h2>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email address</label>
+                    <input type="email"
+                        id="registerEmail"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password"
+                        id="registerPassword"
+                        placeholder="At least 8 characters"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Create account
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- URL shortening -->
+        <section class="card shorten-card">
+
+            <div class="section-heading">
+                <h2>Create a short link</h2>
+                <p>Turn a long URL into a simple, shareable link.</p>
+            </div>
+
+            <form id="shortenForm">
+
+                <div class="form-group">
+                    <label for="urlInput">Destination URL</label>
+
+                    <input type="url"
+                        id="urlInput"
+                        placeholder="https://example.com/your-long-url"
+                        required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="customCode">
+                            Custom alias
+                            <span class="optional">(optional)</span>
+                        </label>
+
+                        <input type="text"
+                            id="customCode"
+                            placeholder="my-custom-link"
+                            maxlength="30">
+
+                        <small>Give your link a memorable name.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiresAt">
+                            Expiration
+                            <span class="optional">(optional)</span>
+                        </label>
+
+                        <input type="datetime-local"
+                            id="expiresAt">
+
+                        <small>Leave empty for a permanent link.</small>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn-primary shorten-btn">
+                    Shorten URL
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+
+            </form>
+
+            <p id="errorMessage"
+                class="error hidden"
+                role="alert"></p>
+
+        </section>
+
+        <!-- Result and analytics -->
+        <section id="result" class="card result hidden">
+
+            <div class="section-heading">
+                <span class="success-label">LINK CREATED</span>
+                <h2>Your shortened URL</h2>
+                <p>Your link is ready to share.</p>
+            </div>
+
+            <div class="short-url-container">
+
+                <a id="shortUrl"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"></a>
+
+                <button type="button"
+                    id="copyButton"
+                    class="btn-primary">
+                    Copy
+                </button>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="section-header">
+                    <h2>Link Statistics</h2>
+
+                    <button type="button"
+                        id="refreshStats"
+                        class="btn-secondary">
+                        Refresh Stats
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span class="stat-label">Total clicks</span>
+                        <span id="clicks" class="stat-value">0</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">Created</span>
+                        <span id="createdAt" class="stat-value">-</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">Last clicked</span>
+                        <span id="lastClickedAt"
+                            class="stat-value">Never</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">Expires</span>
+                        <span id="expiresAtDisplay"
+                            class="stat-value">Never</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- User links -->
+        <section id="myLinksSection"
+            class="card my-links-section hidden">
+
+            <div class="section-header">
+
+                <div class="section-heading">
+                    <h2>My Links</h2>
+                    <p>Manage and track your shortened URLs.</p>
+                </div>
+
+                <button type="button"
+                    id="loadMyLinks"
+                    class="btn-secondary">
                     Refresh My Links
                 </button>
-                <div id="myLinksList"></div>
-            </section>
 
-        </main>
-        <script src="script.js"></script>
-    </body>
+            </div>
+
+            <div id="myLinksList"></div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>LinkForge &middot; Simple. Fast. Reliable.</p>
+            <p>Built with Node.js, Express and MongoDB.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
 </html>

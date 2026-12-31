@@ -1,100 +1,222 @@
-*{
-    box-sizing:border-box;
+
+* {
+    box-sizing: border-box;
 }
 
-body{
-    margin:0;
-    font-family:Arial, Helvetica, sans-serif;
-    background:#f4f4f5;
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+    background: #f5f5f5;
+    color: #18181b;
+    line-height: 1.5;
 }
 
-.container{
-    width:90%;
-    max-width:650px;
-    margin:100px auto;
-    padding:40px;
-
-    background:white;
-    border-radius:12px;
-    text-align:center;
-
-    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+.container {
+    width: 92%;
+    max-width: 720px;
+    margin: 60px auto;
+    padding: 32px;
+    background: white;
+    border: 1px solid #e4e4e7;
+    border-radius: 12px;
 }
 
-
-h1{
-    margin-bottom:10px;
+h1 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: -1px;
 }
 
-.subtitle{
-    color:#666;
-    margin-bottom:30px;
+h2 {
+    font-size: 18px;
 }
 
-form{
-    display:flex;
-    gap:10px;
+.subtitle {
+    color: #71717a;
+    margin: 6px 0 28px;
+    font-size: 14px;
 }
 
-input{
-    flex:1;
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:6px;
-    font-size:16px;
+/* Authentication */
+
+.auth-section {
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e4e4e7;
 }
 
-button{
-    padding:12px 10px;
-    border:none;
-    border-radius:6px;
-    cursor:pointer;
-    font-size: 15px;
+.auth-buttons {
+    display: flex;
+    gap: 8px;
 }
+
+#authStatus {
+    color: #71717a;
+    font-size: 13px;
+}
+
+/* Forms */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d4d4d8;
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: 2px solid #a1a1aa;
+    outline-offset: 1px;
+}
+
+/* Buttons */
+
+button {
+    padding: 10px 16px;
+    border: 1px solid #e4e4e7;
+    border-radius: 6px;
+    background: #f4f4f5;
+    color: #18181b;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+button:hover {
+    background: #e4e4e7;
+}
+
+button[type="submit"],
+#showRegister,
+#copyButton {
+    background: #18181b;
+    color: white;
+    border-color: #18181b;
+}
+
+button[type="submit"]:hover,
+#showRegister:hover,
+#copyButton:hover {
+    background: #3f3f46;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Result */
 
 .result {
-    margin-top: 30px;
+    margin-top: 24px;
+    padding: 18px;
+    background: #fafafa;
+    border: 1px solid #e4e4e7;
+    border-radius: 8px;
 }
 
 .short-url-container {
     display: flex;
-    gap: 10px;
     align-items: center;
+    gap: 10px;
 }
 
 .short-url-container a {
     flex: 1;
-    padding: 12px;
-    background: #f1f1f1;
-    border-radius: 6px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    color: #2563eb;
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
-.error {
-    margin-top: 20px;
-}
-
-.hidden {
-    display: none;
-}
+/* Statistics */
 
 .stats {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid #ddd;
-    text-align: left;
-}
-
-.stats h2 {
-    margin-bottom: 15px;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #e4e4e7;
 }
 
 .stats p {
     margin: 8px 0;
+    font-size: 14px;
 }
 
 #refreshStats {
-    margin-top: 10px;
+    margin-top: 8px;
+}
+
+/* My Links */
+
+.my-links-section {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #e4e4e7;
+}
+
+#myLinksList > div,
+#myLinksList > article {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #e4e4e7;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+#myLinksList p {
+    margin: 6px 0;
+    font-size: 13px;
+    color: #52525b;
+}
+
+#myLinksList a {
+    color: #2563eb;
+    overflow-wrap: anywhere;
+}
+
+/* Error and visibility */
+
+.error {
+    padding: 12px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .container {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .short-url-container {
+        flex-wrap: wrap;
+    }
+
+    .short-url-container a {
+        flex-basis: 100%;
+    }
+
+    input {
+        font-size: 16px;
+    }
 }
