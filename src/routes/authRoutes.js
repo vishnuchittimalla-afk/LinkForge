@@ -1,14 +1,39 @@
+
 const express = require("express");
 const router = express.Router();
 
-const { registerUser,loginUser } = require('../controllers/authController');
+const {
+    registerUser,
+    loginUser,
+    logoutUser,
+    getCurrentUser
+} = require("../controllers/authController");
 
 const asyncHandler = require("../middleware/asyncHandler");
+const authenticate = require("../middleware/authMiddleware");
 
-router.post("/register",asyncHandler(registerUser));
+const {
+    authLimiter
+} = require("../middleware/rateLimiter");
 
-router.post("/login",asyncHandler(loginUser));
+router.post(
+    "/register",
+    authLimiter,
+    asyncHandler(registerUser)
+);
 
+router.post(
+    "/login",
+    authLimiter,
+    asyncHandler(loginUser)
+);
+
+router.post("/logout", logoutUser);
+
+router.get(
+    "/me",
+    authenticate,
+    asyncHandler(getCurrentUser)
+);
 
 module.exports = router;
-

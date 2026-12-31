@@ -1,29 +1,28 @@
+
 const jwt = require("jsonwebtoken");
 
-const authenticate = (req,res,next) => {
-    const authHeader = req.headers.authorization;
+const authenticate = (req, res, next) => {
+    const token = req.cookies?.token;
 
-    if(!authHeader){
+    if (!token) {
         return res.status(401).json({
-            error:"Authentication required"
+            error: "Authentication required"
         });
     }
 
-    const [scheme,token] = authHeader.split(" ");
+    try {
+        const decoded = jwt.verify(
+            token,
+            process.env.JWT_SECRET
+        );
 
-    if(scheme !== "Bearer" || !token){
-        return res.status(401).json({
-            error:"Invalid authorization format"
-        });
-    }
-
-    try{
-        const decoded = jwt.verify(token,process.env.JWT_SECRET);
         req.user = decoded;
+
         next();
-    }catch(error){
+
+    } catch (error) {
         return res.status(401).json({
-            error:"Invalid or expired token"
+            error: "Invalid or expired token"
         });
     }
 };

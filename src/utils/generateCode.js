@@ -14,7 +14,4 @@ function generateCode(){
     return code;
 }
 
-
-
-
 module.exports = generateCode;
